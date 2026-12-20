@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/contilo
+    username: contilo
+    password: local
+  flyway:
+    out-of-order: true

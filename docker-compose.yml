@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: contilo-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: contilo
+      POSTGRES_USER: contilo
+      POSTGRES_PASSWORD: local
+      TZ: Asia/Seoul
+    volumes:
+      - contilo-pgdata:/var/lib/postgresql    # 18+는 /data 없이 여기에 마운트함
+
+volumes:
+  contilo-pgdata:
