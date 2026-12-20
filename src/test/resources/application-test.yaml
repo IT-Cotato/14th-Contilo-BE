@@ -1,0 +1,14 @@
+# DB 접속 정보는 Testcontainers가 주입하므로 여기 적지 않음
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
