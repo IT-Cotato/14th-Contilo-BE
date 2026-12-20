@@ -1,4 +1,4 @@
-# 14th-Contilo-BE
+# 콘틸로 (CONTILO) — Backend
 
 1인 매거진 인스타그램 크리에이터를 위한 콘텐츠 관리 서비스.
 레퍼런스 저장 → 캐러셀 기획(5단계) → 발행 기록까지의 흐름을 지원합니다.
@@ -27,7 +27,7 @@
 
 ### 실행
 
-```bash
+```
 git clone https://github.com/IT-Cotato/14th-Contilo-BE.git
 cd 14th-Contilo-BE
 
@@ -46,6 +46,7 @@ docker compose up -d        # 로컬 DB (PostgreSQL 18)
 | 프로필 | 용도 | DB 설정 |
 | --- | --- | --- |
 | `local` | 개인 노트북 (기본값) | docker-compose |
+| `test` | 테스트 실행 | Testcontainers가 자동 주입 |
 | `dev` | 개발 서버 | 환경 변수 |
 | `prod` | 운영 서버 | 환경 변수 |
 
