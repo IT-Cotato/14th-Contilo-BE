@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <!-- 로컬은 색깔 있는 짧은 형식 -->
+    <springProfile name="local,test">
+        <property name="PATTERN"
+                  value="%d{HH:mm:ss.SSS} %highlight(%-5level) [%X{traceId:-}] %cyan(%logger{36}) - %msg%n"/>
+    </springProfile>
+
+    <!-- 서버는 색상 코드 없이, 날짜 포함 -->
+    <springProfile name="dev,prod">
+        <property name="PATTERN"
+                  value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{traceId:-}] %logger{36} - %msg%n"/>
+    </springProfile>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+    <!-- 로컬에서만 우리 코드를 DEBUG까지 봄 -->
+    <springProfile name="local,test">
+        <logger name="com.contilo" level="DEBUG"/>
+    </springProfile>
+</configuration>
