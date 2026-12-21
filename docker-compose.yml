@@ -2,6 +2,7 @@ services:
   postgres:
     image: postgres:18
     container_name: contilo-db
+    restart: unless-stopped   # 자동 재시작
     ports:
       - "5432:5432"
     environment:
