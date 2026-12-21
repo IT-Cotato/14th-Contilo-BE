@@ -14,6 +14,8 @@
 | Migration | Flyway |
 | ORM | Spring Data JPA |
 | Auth | Spring Security + JWT |
+| API 문서 | springdoc-openapi (Swagger UI) |      
+| Test | JUnit 5, Testcontainers |            
 | Infra | Docker, AWS (EC2 · RDS · S3 · ECR) |
 | CI/CD | GitHub Actions |
 
@@ -39,7 +41,19 @@ docker compose up -d        # 로컬 DB (PostgreSQL 18)
 
 별도 설정 없이 `local` 프로필로 뜹니다. `http://localhost:8080`
 
+API 문서: `http://localhost:8080/swagger-ui.html`
+
 로컬 DB: `localhost:5432` / DB `contilo` / 계정 `contilo` · `local`
+
+### 테스트
+
+```
+.\gradlew.bat test       # Windows
+./gradlew test           # macOS / Linux
+```
+
+Testcontainers가 테스트용 PostgreSQL 컨테이너를 자동으로 띄웁니다.
+**Docker Desktop이 실행 중이어야 합니다.**
 
 ## 프로필
 
