@@ -1,5 +1,5 @@
 ---
-name: 버그
+name: 버그 신고
 about: 버그를 이슈에 등록한다.
 title: '[Bug] '
 labels: 'type: fix'
