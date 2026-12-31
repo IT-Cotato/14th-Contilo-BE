@@ -2,6 +2,7 @@ package com.contilo.global.config;
 
 import com.contilo.global.auth.CustomAccessDeniedHandler;
 import com.contilo.global.auth.CustomAuthenticationEntryPoint;
+import com.contilo.global.auth.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -14,6 +15,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -27,6 +29,7 @@ public class SecurityConfig {
 
     private final CustomAuthenticationEntryPoint authenticationEntryPoint;
     private final CustomAccessDeniedHandler accessDeniedHandler;
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     // 인증 없이 열어둘 경로
     private static final String[] PUBLIC_PATHS = {
@@ -55,10 +58,9 @@ public class SecurityConfig {
                         .anyRequest().authenticated())
                 .exceptionHandling(handler -> handler
                         .authenticationEntryPoint(authenticationEntryPoint)   // 401
-                        .accessDeniedHandler(accessDeniedHandler));           // 403
-
-        // TODO: JWT 인증 필터 추가 (인증 기능 개발 시)
-        // http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                        .accessDeniedHandler(accessDeniedHandler))            // 403
+                // 아이디·비밀번호 인증 필터보다 먼저 실행해 토큰으로 인증을 끝냄
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

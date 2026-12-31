@@ -34,3 +34,8 @@ app:
     domain: ${COOKIE_DOMAIN:}
     same-site: ${COOKIE_SAME_SITE:Lax}
     secure: ${COOKIE_SECURE:false}
+  jwt:
+    # HS256은 키가 최소 32바이트여야 함. 로컬 기본값도 길이를 맞춰 둠
+    secret: ${JWT_SECRET:local-development-only-secret-key-do-not-use-in-production}
+    access-token-validity: 30m
+    refresh-token-validity: 14d

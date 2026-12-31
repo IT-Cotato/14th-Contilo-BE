@@ -26,8 +26,11 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 	implementation("org.flywaydb:flyway-database-postgresql")
+	implementation("io.jsonwebtoken:jjwt-api:0.13.0")        // 코드에서 직접 쓰는 API
 	compileOnly("org.projectlombok:lombok")
 	runtimeOnly("org.postgresql:postgresql")
+	runtimeOnly("io.jsonwebtoken:jjwt-impl:0.13.0")          // 실제 구현체
+	runtimeOnly("io.jsonwebtoken:jjwt-jackson:0.13.0")       // JSON 직렬화 담당
 	annotationProcessor("org.projectlombok:lombok")
 	testImplementation("org.springframework.boot:spring-boot-starter-actuator-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
