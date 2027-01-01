@@ -64,7 +64,36 @@ Testcontainers가 테스트용 PostgreSQL 컨테이너를 자동으로 띄웁니
 | `dev` | 개발 서버 | 환경 변수 |
 | `prod` | 운영 서버 | 환경 변수 |
 
-`dev` · `prod`는 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 를 환경 변수로 받습니다.
+## 환경 변수
+
+`dev` · `prod`에서 주입해야 하는 값입니다. 로컬은 기본값으로 동작하므로 따로 설정하지 않아도 됩니다.
+
+| 변수 | 로컬 기본값 | 설명 |
+| --- | --- | --- |
+| `DB_URL` | — | JDBC 접속 주소 |
+| `DB_USERNAME` | — | DB 계정 |
+| `DB_PASSWORD` | — | DB 비밀번호 |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | 허용할 프론트 주소. 쉼표로 여러 개 지정 |
+| `COOKIE_DOMAIN` | (비어 있음) | 리프레시 토큰 쿠키의 도메인 |
+| `COOKIE_SAME_SITE` | `Lax` | 쿠키 SameSite 속성 |
+| `COOKIE_SECURE` | `false` | HTTPS에서만 쿠키를 보낼지 여부 |
+| `JWT_SECRET` | 로컬 전용 기본값 | HS256 서명 키. **최소 32바이트** |
+
+### 토큰 유효 기간
+
+`application.yaml`에 고정되어 있습니다. 환경 변수가 아니므로 변경하려면 코드 수정 후 배포해야 합니다.
+
+```yaml
+app:
+  jwt:
+    access-token-validity: 30m    # 액세스 토큰
+    refresh-token-validity: 14d   # 리프레시 토큰
+```
+
+### 주의
+
+- `JWT_SECRET`의 로컬 기본값은 운영에 쓰면 안 됩니다. 서버에는 반드시 별도 값을 주입하세요
+- CORS는 `allowCredentials(true)`라 와일드카드(`*`)를 쓸 수 없습니다. 주소를 정확히 적어야 합니다
 
 ## 패키지 구조
 
