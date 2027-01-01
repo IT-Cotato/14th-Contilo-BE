@@ -108,6 +108,20 @@ com.contilo
 각 도메인 폴더 안은 `controller` · `service` · `repository` · `entity` · `dto` 로 나눕니다.
 도메인 간 통신 규칙은 추후 문서로 정리해 링크를 삽입할 예정입니다.
 
+### 외부 API 연동
+
+S3 · 인스타그램 · LLM · 메일처럼 외부를 호출하는 코드는 `infra` 안에 **인터페이스를 두고**, 도메인은 인터페이스만 의존합니다.
+
+테스트에서는 가짜 구현으로 갈아끼웁니다. `FakeInfraConfiguration`에 `@Bean`으로 등록하고, 통합 테스트에 `@Import(FakeInfraConfiguration.class)`를 붙이면 됩니다.
+
+```
+infra/s3/FileStorage          # 인터페이스 (운영 코드)
+support/FakeFileStorage       # 가짜 구현 (테스트 전용)
+support/FakeInfraConfiguration  # 가짜 구현 등록
+```
+
+인스타그램 · LLM · 메일도 같은 패턴으로 각 도메인 담당이 추가합니다.
+
 ## 개발 규칙
 
 - 브랜치: `feat/*` → `develop` (Squash) → `main` (Merge commit)
