@@ -3,6 +3,6 @@ spring:
     url: ${DB_URL}
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
-    # 브랜치마다 만든 마이그레이션의 버전 순서가 어긋나도 실행함 (prod는 기본값 유지)
-    flyway:
-      out-of-order: true
+  # 브랜치마다 만든 마이그레이션의 버전 순서가 어긋나도 실행함 (prod는 기본값 유지)
+  flyway:
+    out-of-order: true
