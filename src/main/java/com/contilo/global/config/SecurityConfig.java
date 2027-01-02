@@ -49,20 +49,13 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable) // JWT 방식이라 CSRF 토큰 불필요
                 .httpBasic(AbstractHttpConfigurer::disable) // 기본 로그인 창 끔
                 .formLogin(AbstractHttpConfigurer::disable)
-                .sessionManagement(
-                        session ->
-                                session.sessionCreationPolicy(
-                                        SessionCreationPolicy.STATELESS)) // 세션 안 씀
-                .authorizeHttpRequests(
-                        auth ->
-                                auth.requestMatchers(PUBLIC_PATHS)
-                                        .permitAll()
-                                        .anyRequest()
-                                        .authenticated())
-                .exceptionHandling(
-                        handler ->
-                                handler.authenticationEntryPoint(authenticationEntryPoint) // 401
-                                        .accessDeniedHandler(accessDeniedHandler)) // 403
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션 안 씀
+                .authorizeHttpRequests(auth ->
+                        auth.requestMatchers(PUBLIC_PATHS).permitAll().anyRequest().authenticated())
+                .exceptionHandling(handler ->
+                        handler.authenticationEntryPoint(authenticationEntryPoint) // 401
+                                .accessDeniedHandler(accessDeniedHandler)) // 403
                 // 아이디·비밀번호 인증 필터보다 먼저 실행해 토큰으로 인증을 끝냄
                 .addFilterBefore(
                         jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

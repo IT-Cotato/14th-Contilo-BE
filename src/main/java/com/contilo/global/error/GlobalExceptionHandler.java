@@ -32,10 +32,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
         List<ErrorResponse.FieldError> errors =
                 e.getBindingResult().getFieldErrors().stream()
-                        .map(
-                                error ->
-                                        new ErrorResponse.FieldError(
-                                                error.getField(), error.getDefaultMessage()))
+                        .map(error ->
+                                new ErrorResponse.FieldError(
+                                        error.getField(), error.getDefaultMessage()))
                         .toList();
 
         return ResponseEntity.status(GlobalErrorCode.INVALID_INPUT.getStatus())

@@ -15,9 +15,10 @@ java {
 }
 
 // 코드 포맷. spotlessCheck가 build에 포함된다
+// 버전을 고정하지 않으면 Gradle을 실행한 JDK에 따라 포맷 결과가 달라진다
 spotless {
 	java {
-		googleJavaFormat().aosp()
+		googleJavaFormat("2.0.0").aosp()
 	}
 }
 
