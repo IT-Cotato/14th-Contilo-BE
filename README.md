@@ -67,12 +67,6 @@ Testcontainers가 테스트용 PostgreSQL 컨테이너를 자동으로 띄웁니
 google-java-format의 AOSP 스타일(들여쓰기 4칸)을 씁니다.
 **Gradle도 JDK 21로 실행해야 합니다.** `./gradlew --version`의 `Daemon JVM`에서 확인할 수 있습니다.
 
-`git blame`에서 포맷 커밋을 건너뛰려면 저장소를 받은 뒤 한 번만 실행합니다. GitHub 화면에는 자동으로 적용됩니다.
-
-```
-git config blame.ignoreRevsFile .git-blame-ignore-revs
-```
-
 ## 프로필
 
 | 프로필 | 용도 | DB 설정 |
