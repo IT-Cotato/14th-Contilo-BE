@@ -1,5 +1,6 @@
 package com.contilo.global.error;
 
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -13,8 +14,6 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-import java.util.List;
-
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -25,24 +24,20 @@ public class GlobalExceptionHandler {
         ErrorCode errorCode = e.getErrorCode();
         log.warn("BusinessException: {}", errorCode.getCode());
 
-        return ResponseEntity
-                .status(errorCode.getStatus())
-                .body(ErrorResponse.of(errorCode));
+        return ResponseEntity.status(errorCode.getStatus()).body(ErrorResponse.of(errorCode));
     }
 
     // @Valid 검증 실패 → 필드별 사유를 errors에 담음
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
-        List<ErrorResponse.FieldError> errors = e.getBindingResult()
-                .getFieldErrors()
-                .stream()
-                .map(error -> new ErrorResponse.FieldError(
-                        error.getField(),
-                        error.getDefaultMessage()))
-                .toList();
+        List<ErrorResponse.FieldError> errors =
+                e.getBindingResult().getFieldErrors().stream()
+                        .map(error ->
+                                new ErrorResponse.FieldError(
+                                        error.getField(), error.getDefaultMessage()))
+                        .toList();
 
-        return ResponseEntity
-                .status(GlobalErrorCode.INVALID_INPUT.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.INVALID_INPUT.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.INVALID_INPUT, errors));
     }
 
@@ -51,18 +46,17 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleNotFound(Exception e) {
         log.warn("No handler: {}", e.getMessage());
 
-        return ResponseEntity
-                .status(GlobalErrorCode.NOT_FOUND.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.NOT_FOUND.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.NOT_FOUND));
     }
 
     // POST 자리에 GET을 보내는 등 지원하지 않는 요청 방식
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<ErrorResponse> handleMethodNotAllowed(HttpRequestMethodNotSupportedException e) {
+    public ResponseEntity<ErrorResponse> handleMethodNotAllowed(
+            HttpRequestMethodNotSupportedException e) {
         log.warn("Method not allowed: {}", e.getMethod());
 
-        return ResponseEntity
-                .status(GlobalErrorCode.METHOD_NOT_ALLOWED.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.METHOD_NOT_ALLOWED.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.METHOD_NOT_ALLOWED));
     }
 
@@ -71,8 +65,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleNotReadable(HttpMessageNotReadableException e) {
         log.warn("Unreadable body: {}", e.getMessage());
 
-        return ResponseEntity
-                .status(GlobalErrorCode.INVALID_INPUT.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.INVALID_INPUT.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.INVALID_INPUT));
     }
 
@@ -82,24 +75,23 @@ public class GlobalExceptionHandler {
         log.warn("Type mismatch: {}", e.getName());
 
         // 어느 값이 문제인지 프론트가 알 수 있게 필드명을 담음
-        List<ErrorResponse.FieldError> errors = List.of(
-                new ErrorResponse.FieldError(e.getName(), "형식이 올바르지 않아요."));
+        List<ErrorResponse.FieldError> errors =
+                List.of(new ErrorResponse.FieldError(e.getName(), "형식이 올바르지 않아요."));
 
-        return ResponseEntity
-                .status(GlobalErrorCode.INVALID_INPUT.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.INVALID_INPUT.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.INVALID_INPUT, errors));
     }
 
     // 필수 쿼리 파라미터가 아예 빠짐
     @ExceptionHandler(MissingServletRequestParameterException.class)
-    public ResponseEntity<ErrorResponse> handleMissingParam(MissingServletRequestParameterException e) {
+    public ResponseEntity<ErrorResponse> handleMissingParam(
+            MissingServletRequestParameterException e) {
         log.warn("Missing parameter: {}", e.getParameterName());
 
-        List<ErrorResponse.FieldError> errors = List.of(
-                new ErrorResponse.FieldError(e.getParameterName(), "필수 항목이에요."));
+        List<ErrorResponse.FieldError> errors =
+                List.of(new ErrorResponse.FieldError(e.getParameterName(), "필수 항목이에요."));
 
-        return ResponseEntity
-                .status(GlobalErrorCode.INVALID_INPUT.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.INVALID_INPUT.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.INVALID_INPUT, errors));
     }
 
@@ -115,8 +107,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleUnexpected(Exception e) {
         log.error("Unexpected exception", e);
 
-        return ResponseEntity
-                .status(GlobalErrorCode.INTERNAL_ERROR.getStatus())
+        return ResponseEntity.status(GlobalErrorCode.INTERNAL_ERROR.getStatus())
                 .body(ErrorResponse.of(GlobalErrorCode.INTERNAL_ERROR));
     }
 }

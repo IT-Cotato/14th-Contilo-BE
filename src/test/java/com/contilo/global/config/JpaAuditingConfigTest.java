@@ -1,8 +1,11 @@
 package com.contilo.global.config;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.contilo.support.IntegrationTestSupport;
 import com.contilotest.entity.AuditingTestEntity;
 import jakarta.persistence.EntityManager;
+import java.time.OffsetDateTime;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,16 +14,11 @@ import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.OffsetDateTime;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
 @Transactional
-@TestPropertySource(properties = "spring.jpa.hibernate.ddl-auto=update")    // 테스트용 엔티티의 테이블만 추가로 생성
+@TestPropertySource(properties = "spring.jpa.hibernate.ddl-auto=update") // 테스트용 엔티티의 테이블만 추가로 생성
 class JpaAuditingConfigTest extends IntegrationTestSupport {
 
-    @Autowired
-    private EntityManager entityManager;
+    @Autowired private EntityManager entityManager;
 
     @Test
     @DisplayName("엔티티를 저장하면 생성 시각과 수정 시각이 기록된다")
@@ -58,6 +56,5 @@ class JpaAuditingConfigTest extends IntegrationTestSupport {
 
     @TestConfiguration
     @EntityScan({"com.contilo", "com.contilotest.entity"})
-    static class AuditingTestEntityConfig {
-    }
+    static class AuditingTestEntityConfig {}
 }

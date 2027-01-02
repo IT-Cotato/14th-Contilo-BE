@@ -1,5 +1,10 @@
 package com.contilo.global.error;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
 import com.contilo.global.auth.JwtTokenProvider;
 import com.contilo.support.IntegrationTestSupport;
 import org.junit.jupiter.api.DisplayName;
@@ -11,13 +16,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.*;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 @AutoConfigureMockMvc
-@Import(GlobalExceptionHandlerTest.ExceptionTestController.class)   // 아래 테스트용 컨트롤러를 빈으로 등록함
+@Import(GlobalExceptionHandlerTest.ExceptionTestController.class) // 아래 테스트용 컨트롤러를 빈으로 등록함
 class GlobalExceptionHandlerTest extends IntegrationTestSupport {
 
     private static final Long MEMBER_ID = 1L;
@@ -33,8 +33,7 @@ class GlobalExceptionHandlerTest extends IntegrationTestSupport {
     @Test
     @DisplayName("없는 주소는 404 NOT_FOUND를 반환한다")
     void notFound() throws Exception {
-        mockMvc.perform(get("/api/v1/does-not-exist")
-                        .header("Authorization", bearer()))
+        mockMvc.perform(get("/api/v1/does-not-exist").header("Authorization", bearer()))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
     }
@@ -42,8 +41,7 @@ class GlobalExceptionHandlerTest extends IntegrationTestSupport {
     @Test
     @DisplayName("POST만 있는 주소에 GET을 보내면 405를 반환한다")
     void methodNotAllowed() throws Exception {
-        mockMvc.perform(get("/api/v1/test/items")
-                        .header("Authorization", bearer()))
+        mockMvc.perform(get("/api/v1/test/items").header("Authorization", bearer()))
                 .andExpect(status().isMethodNotAllowed())
                 .andExpect(jsonPath("$.code").value("METHOD_NOT_ALLOWED"));
     }
@@ -51,10 +49,11 @@ class GlobalExceptionHandlerTest extends IntegrationTestSupport {
     @Test
     @DisplayName("깨진 JSON은 400 INVALID_INPUT을 반환한다")
     void unreadableBody() throws Exception {
-        mockMvc.perform(post("/api/v1/test/items")
-                        .header("Authorization", bearer())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"name\": "))              // 중괄호가 닫히지 않은 본문임
+        mockMvc.perform(
+                        post("/api/v1/test/items")
+                                .header("Authorization", bearer())
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content("{\"name\": ")) // 중괄호가 닫히지 않은 본문임
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_INPUT"));
     }
@@ -62,8 +61,9 @@ class GlobalExceptionHandlerTest extends IntegrationTestSupport {
     @Test
     @DisplayName("숫자 자리에 글자가 오면 400과 함께 필드명을 알려준다")
     void typeMismatch() throws Exception {
-        mockMvc.perform(get("/api/v1/test/items/abc")     // Long 자리에 글자를 넣음
-                        .header("Authorization", bearer()))
+        mockMvc.perform(
+                        get("/api/v1/test/items/abc") // Long 자리에 글자를 넣음
+                                .header("Authorization", bearer()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_INPUT"))
                 .andExpect(jsonPath("$.errors[0].field").value("id"));
@@ -72,8 +72,9 @@ class GlobalExceptionHandlerTest extends IntegrationTestSupport {
     @Test
     @DisplayName("필수 쿼리 파라미터가 빠지면 400과 함께 필드명을 알려준다")
     void missingParameter() throws Exception {
-        mockMvc.perform(get("/api/v1/test/search")        // keyword를 빼고 호출함
-                        .header("Authorization", bearer()))
+        mockMvc.perform(
+                        get("/api/v1/test/search") // keyword를 빼고 호출함
+                                .header("Authorization", bearer()))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("INVALID_INPUT"))
                 .andExpect(jsonPath("$.errors[0].field").value("keyword"));

@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum GlobalErrorCode implements ErrorCode {
-
     INVALID_INPUT(HttpStatus.BAD_REQUEST, "입력값을 확인해 주세요."),
     UNAUTHORIZED(HttpStatus.UNAUTHORIZED, "로그인이 필요해요."),
     FORBIDDEN(HttpStatus.FORBIDDEN, "접근 권한이 없어요."),
@@ -20,6 +19,6 @@ public enum GlobalErrorCode implements ErrorCode {
 
     @Override
     public String getCode() {
-        return name();          // enum 이름이 곧 응답의 code 값
+        return name(); // enum 이름이 곧 응답의 code 값
     }
 }

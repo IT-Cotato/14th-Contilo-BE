@@ -15,7 +15,8 @@
 | ORM | Spring Data JPA |
 | Auth | Spring Security + JWT |
 | API 문서 | springdoc-openapi (Swagger UI) |      
-| Test | JUnit 5, Testcontainers |            
+| Test | JUnit 5, Testcontainers |
+| Format | Spotless (google-java-format AOSP) |
 | Infra | Docker, AWS (EC2 · RDS · S3 · ECR) |
 | CI/CD | GitHub Actions |
 
@@ -54,6 +55,30 @@ API 문서: `http://localhost:8080/swagger-ui.html`
 
 Testcontainers가 테스트용 PostgreSQL 컨테이너를 자동으로 띄웁니다.
 **Docker Desktop이 실행 중이어야 합니다.**
+
+### 코드 포맷
+
+커밋하기 전에 실행합니다. 포맷이 맞지 않으면 PR의 `build` 체크가 실패합니다.
+
+```
+.\gradlew.bat spotlessApply       # Windows
+./gradlew spotlessApply           # macOS / Linux
+```
+
+google-java-format의 AOSP 스타일(들여쓰기 4칸)을 씁니다.
+**Gradle도 JDK 21로 실행해야 합니다.** `./gradlew --version`의 `Daemon JVM`에서 확인할 수 있습니다.
+
+Gradle JVM은 Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JVM 에서 바꿀 수 있습니다.
+
+IntelliJ 내장 포맷터는 Spotless와 규칙이 달라서, 같이 쓰면 저장할 때마다 서로 다르게 고칩니다. **Spotless Gradle** 플러그인을 쓰면 IDE에서도 같은 규칙으로 포맷됩니다.
+
+### git blame 설정
+
+일괄 포맷 커밋이 `git blame`을 가리지 않도록 각자 한 번씩 실행합니다. 레포에 커밋되는 설정이 아니라 로컬에만 적용됩니다.
+
+```
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
 
 ## 프로필
 
