@@ -21,11 +21,12 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
     }
 
     @Override
-    public void commence(HttpServletRequest request,
-                         HttpServletResponse response,
-                         AuthenticationException authException) {
+    public void commence(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AuthenticationException authException) {
         // GlobalExceptionHandler에 넘겨 동일한 에러 형식으로 응답함
-        resolver.resolveException(request, response, null,
-                new BusinessException(GlobalErrorCode.UNAUTHORIZED));
+        resolver.resolveException(
+                request, response, null, new BusinessException(GlobalErrorCode.UNAUTHORIZED));
     }
 }

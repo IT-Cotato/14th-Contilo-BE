@@ -55,6 +55,17 @@ API 문서: `http://localhost:8080/swagger-ui.html`
 Testcontainers가 테스트용 PostgreSQL 컨테이너를 자동으로 띄웁니다.
 **Docker Desktop이 실행 중이어야 합니다.**
 
+### 코드 포맷
+
+커밋하기 전에 실행합니다. 포맷이 맞지 않으면 PR의 `build` 체크가 실패합니다.
+
+```
+.\gradlew.bat spotlessApply       # Windows
+./gradlew spotlessApply           # macOS / Linux
+```
+
+google-java-format의 AOSP 스타일(들여쓰기 4칸)을 씁니다.
+
 ## 프로필
 
 | 프로필 | 용도 | DB 설정 |

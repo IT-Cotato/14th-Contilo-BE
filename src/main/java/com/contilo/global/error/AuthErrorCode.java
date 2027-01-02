@@ -25,6 +25,6 @@ public enum AuthErrorCode implements ErrorCode {
 
     @Override
     public String getCode() {
-        return name();          // enum 이름이 곧 응답의 code 값
+        return name(); // enum 이름이 곧 응답의 code 값
     }
 }

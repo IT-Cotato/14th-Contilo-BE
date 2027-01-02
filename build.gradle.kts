@@ -2,6 +2,7 @@ plugins {
 	java
 	id("org.springframework.boot") version "4.1.4"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "com.contilo"
@@ -10,6 +11,13 @@ version = "0.0.1-SNAPSHOT"
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+// 코드 포맷. spotlessCheck가 build에 포함된다
+spotless {
+	java {
+		googleJavaFormat().aosp()
 	}
 }
 

@@ -1,7 +1,6 @@
 package com.contilo.support;
 
 import com.contilo.infra.s3.FileStorage;
-
 import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
@@ -13,7 +12,8 @@ public class FakeFileStorage implements FileStorage {
     private final Set<String> uploaded = ConcurrentHashMap.newKeySet();
 
     @Override
-    public PresignedUpload createUploadUrl(String purpose, String fileName, String contentType, long size) {
+    public PresignedUpload createUploadUrl(
+            String purpose, String fileName, String contentType, long size) {
         String fileKey = purpose.toLowerCase() + "/" + UUID.randomUUID() + "-" + fileName;
 
         // 발급만으로는 올라온 것이 아님. 실제로는 프론트가 uploadUrl에 PUT해야 함.
