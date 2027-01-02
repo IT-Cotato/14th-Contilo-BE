@@ -21,10 +21,11 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
     }
 
     @Override
-    public void handle(HttpServletRequest request,
-                       HttpServletResponse response,
-                       AccessDeniedException accessDeniedException) {
-        resolver.resolveException(request, response, null,
-                new BusinessException(GlobalErrorCode.FORBIDDEN));
+    public void handle(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AccessDeniedException accessDeniedException) {
+        resolver.resolveException(
+                request, response, null, new BusinessException(GlobalErrorCode.FORBIDDEN));
     }
 }

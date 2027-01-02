@@ -2,11 +2,7 @@ package com.contilo.global.error;
 
 import java.util.List;
 
-public record ErrorResponse(
-        String code,
-        String message,
-        List<FieldError> errors
-) {
+public record ErrorResponse(String code, String message, List<FieldError> errors) {
     public record FieldError(String field, String reason) {}
 
     public static ErrorResponse of(ErrorCode errorCode) {

@@ -3,6 +3,7 @@ package com.contilo.global.config;
 import com.contilo.global.auth.CustomAccessDeniedHandler;
 import com.contilo.global.auth.CustomAuthenticationEntryPoint;
 import com.contilo.global.auth.JwtAuthenticationFilter;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -20,8 +21,6 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-import java.util.List;
-
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
@@ -33,11 +32,11 @@ public class SecurityConfig {
 
     // 인증 없이 열어둘 경로
     private static final String[] PUBLIC_PATHS = {
-            "/swagger-ui/**",
-            "/swagger-ui.html",
-            "/v3/api-docs/**",
-            "/actuator/health",
-            "/api/v1/auth/**"
+        "/swagger-ui/**",
+        "/swagger-ui.html",
+        "/v3/api-docs/**",
+        "/actuator/health",
+        "/api/v1/auth/**"
     };
 
     // yaml의 app.cors.allowed-origins 값을 주입받음. 쉼표로 구분하면 여러 개 가능함
@@ -46,21 +45,20 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-                .cors(Customizer.withDefaults())             // 아래 corsConfigurationSource 빈을 사용함
-                .csrf(AbstractHttpConfigurer::disable)        // JWT 방식이라 CSRF 토큰 불필요
-                .httpBasic(AbstractHttpConfigurer::disable)   // 기본 로그인 창 끔
+        http.cors(Customizer.withDefaults()) // 아래 corsConfigurationSource 빈을 사용함
+                .csrf(AbstractHttpConfigurer::disable) // JWT 방식이라 CSRF 토큰 불필요
+                .httpBasic(AbstractHttpConfigurer::disable) // 기본 로그인 창 끔
                 .formLogin(AbstractHttpConfigurer::disable)
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))  // 세션 안 씀
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(PUBLIC_PATHS).permitAll()
-                        .anyRequest().authenticated())
-                .exceptionHandling(handler -> handler
-                        .authenticationEntryPoint(authenticationEntryPoint)   // 401
-                        .accessDeniedHandler(accessDeniedHandler))            // 403
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // 세션 안 씀
+                .authorizeHttpRequests(auth ->
+                        auth.requestMatchers(PUBLIC_PATHS).permitAll().anyRequest().authenticated())
+                .exceptionHandling(handler ->
+                        handler.authenticationEntryPoint(authenticationEntryPoint) // 401
+                                .accessDeniedHandler(accessDeniedHandler)) // 403
                 // 아이디·비밀번호 인증 필터보다 먼저 실행해 토큰으로 인증을 끝냄
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(
+                        jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
@@ -83,12 +81,12 @@ public class SecurityConfig {
         config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config);   // 모든 경로에 같은 규칙 적용
+        source.registerCorsConfiguration("/**", config); // 모든 경로에 같은 규칙 적용
         return source;
     }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();   // 비밀번호 해시 저장용
+        return new BCryptPasswordEncoder(); // 비밀번호 해시 저장용
     }
 }

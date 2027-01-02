@@ -1,15 +1,14 @@
 package com.contilo.global.auth;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
 import com.contilo.global.error.AuthErrorCode;
 import com.contilo.global.error.BusinessException;
 import com.contilo.global.error.GlobalErrorCode;
+import java.time.Duration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.time.Duration;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class JwtTokenProviderTest {
 
@@ -78,8 +77,10 @@ class JwtTokenProviderTest {
     @DisplayName("다른 키로 서명된 토큰은 거부한다")
     void rejectsTokenSignedWithDifferentKey() {
         JwtTokenProvider attacker =
-                new JwtTokenProvider("another-secret-key-that-is-also-long-enough-to-use",
-                        Duration.ofMinutes(30), Duration.ofDays(14));
+                new JwtTokenProvider(
+                        "another-secret-key-that-is-also-long-enough-to-use",
+                        Duration.ofMinutes(30),
+                        Duration.ofDays(14));
         String forged = attacker.createAccessToken(MEMBER_ID);
 
         assertThatThrownBy(() -> provider.parseAccessToken(forged))

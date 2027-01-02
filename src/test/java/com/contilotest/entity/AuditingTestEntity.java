@@ -18,8 +18,7 @@ public class AuditingTestEntity extends BaseTimeEntity {
 
     private String name;
 
-    protected AuditingTestEntity() {
-    }
+    protected AuditingTestEntity() {}
 
     public AuditingTestEntity(String name) {
         this.name = name;

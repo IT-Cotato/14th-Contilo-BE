@@ -8,14 +8,13 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
-
-import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
+import javax.crypto.SecretKey;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 @Component
 public class JwtTokenProvider {
@@ -55,12 +54,12 @@ public class JwtTokenProvider {
         Instant now = Instant.now();
 
         return Jwts.builder()
-                .subject(String.valueOf(memberId))     // 토큰 주인. 꺼낼 때 memberId로 되돌림
-                .claim(CLAIM_TYPE, type)               // access / refresh 구분
-                .issuedAt(Date.from(now))              // 발급 시각
+                .subject(String.valueOf(memberId)) // 토큰 주인. 꺼낼 때 memberId로 되돌림
+                .claim(CLAIM_TYPE, type) // access / refresh 구분
+                .issuedAt(Date.from(now)) // 발급 시각
                 .expiration(Date.from(now.plus(validity)))
-                .signWith(key)                          // 서명. 위조를 막음
-                .compact();                             // 최종 문자열로 변환
+                .signWith(key) // 서명. 위조를 막음
+                .compact(); // 최종 문자열로 변환
     }
 
     // 액세스 토큰을 검증하고 memberId를 꺼냄
@@ -80,11 +79,12 @@ public class JwtTokenProvider {
 
     private Claims parseClaims(String token, String expectedType) {
         try {
-            Claims claims = Jwts.parser()
-                    .verifyWith(key)                 // 서명이 우리 키로 만들어진 것인지 확인함
-                    .build()
-                    .parseSignedClaims(token)        // 만료됐으면 여기서 예외가 남
-                    .getPayload();
+            Claims claims =
+                    Jwts.parser()
+                            .verifyWith(key) // 서명이 우리 키로 만들어진 것인지 확인함
+                            .build()
+                            .parseSignedClaims(token) // 만료됐으면 여기서 예외가 남
+                            .getPayload();
 
             // 리프레시 토큰을 액세스 토큰 자리에 넣는 등의 오용을 막음
             if (!expectedType.equals(claims.get(CLAIM_TYPE, String.class))) {

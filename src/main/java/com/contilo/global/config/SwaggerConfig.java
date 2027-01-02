@@ -16,17 +16,20 @@ public class SwaggerConfig {
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI()
-                .info(new Info()
-                        .title("CONTILO API")
-                        .description("1인 매거진 인스타그램 크리에이터를 위한 콘텐츠 관리 서비스")
-                        .version("v1"))
+                .info(
+                        new Info()
+                                .title("CONTILO API")
+                                .description("1인 매거진 인스타그램 크리에이터를 위한 콘텐츠 관리 서비스")
+                                .version("v1"))
                 // Swagger 화면에서 토큰 넣고 테스트할 수 있게 함
                 .addSecurityItem(new SecurityRequirement().addList(SECURITY_SCHEME_NAME))
-                .components(new Components()
-                        .addSecuritySchemes(SECURITY_SCHEME_NAME,
-                                new SecurityScheme()
-                                        .type(SecurityScheme.Type.HTTP)
-                                        .scheme("bearer")
-                                        .bearerFormat("JWT")));
+                .components(
+                        new Components()
+                                .addSecuritySchemes(
+                                        SECURITY_SCHEME_NAME,
+                                        new SecurityScheme()
+                                                .type(SecurityScheme.Type.HTTP)
+                                                .scheme("bearer")
+                                                .bearerFormat("JWT")));
     }
 }
